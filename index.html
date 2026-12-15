@@ -4,94 +4,129 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="CG Trends Men's Wear — premium men's fashion in Arsikere, Karnataka. Delivery across Karnataka.">
-  <title>CG Trends | Men's Wear</title>
-  <link rel="icon" href="assets/cg-trends-logo.png">
+  <meta name="description" content="CG Trends Men's Wear – premium men's fashion in Arsikere, Karnataka. Order on WhatsApp with delivery across Karnataka.">
+  <title>CG Trends | Premium Men's Wear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="topbar">
-    <span>☎ 6364565978</span><span>Railway Station Road, Arsikere, Hassan, Karnataka 573103</span><span>Delivery across Karnataka</span>
+  <div class="topline">
+    <span>Premium Men's Wear</span>
+    <span>Delivery all over Karnataka</span>
+    <a href="tel:+916364565978">Call: 6364565978</a>
   </div>
   <header class="site-header">
-    <a class="brand" href="#"><img src="assets/cg-trends-logo.png" alt="CG Trends logo"><span>MEN'S WEAR</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <a class="brand" href="#home" aria-label="CG Trends home">
+      <img src="assets/cg-trends-logo.png" alt="CG Trends logo">
+      <span class="brand-copy"><strong>CG TRENDS</strong><small>MEN'S WEAR</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
     <nav id="mainNav">
       <a href="#home">Home</a><a href="#collections">Collections</a><a href="#about">About</a><a href="#contact">Contact</a>
-      <button class="staff-link" id="staffOpen">Staff login</button>
+      <button class="nav-staff" id="openStaff">Staff Login</button>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">STYLE • QUALITY • CONFIDENCE</p>
-        <h1>Dress better.<br><em>Feel greater.</em></h1>
-        <p>Discover your next look at CG Trends Men's Wear.</p>
-        <a class="gold-button" href="#collections">Explore collections <span>→</span></a>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <p class="eyebrow">STYLE THAT SPEAKS</p>
+        <h1>Dress Better.<br><em>Live Trendier.</em></h1>
+        <p class="hero-desc">Discover your next look at CG Trends — men's fashion for every occasion.</p>
+        <a class="gold-button" href="#collections">Explore Collections <span>→</span></a>
+        <div class="hero-note">PREMIUM STYLE · EVERYDAY CONFIDENCE</div>
       </div>
-      <div class="hero-image" role="img" aria-label="Men's premium fashion editorial"></div>
+      <div class="hero-side-mark">CG<span>.</span></div>
     </section>
 
-    <section class="collection-section" id="collections">
-      <div class="section-heading"><p class="eyebrow">FIND YOUR STYLE</p><h2>Our Collections</h2><p>Explore the latest styles at CG Trends.</p></div>
-      <div class="filters" id="filters">
+    <section class="collection-section section-wrap" id="collections">
+      <div class="section-heading">
+        <p class="eyebrow">FIND YOUR LOOK</p>
+        <h2>Our <em>Collections</em></h2>
+        <p>Explore the latest styles. Tap a product to order directly on WhatsApp.</p>
+      </div>
+      <div class="filter-row" id="categoryFilters">
         <button class="filter active" data-category="All">All</button>
         <button class="filter" data-category="Shirts">Shirts</button>
         <button class="filter" data-category="T-Shirts">T-Shirts</button>
-        <button class="filter" data-category="Casual Wear">Casual Wear</button>
-        <button class="filter" data-category="Formal Wear">Formal Wear</button>
+        <button class="filter" data-category="Jeans">Jeans</button>
+        <button class="filter" data-category="Trousers">Trousers</button>
+        <button class="filter" data-category="Suits & Blazers">Suits & Blazers</button>
+        <button class="filter" data-category="Ethnic Wear">Ethnic Wear</button>
         <button class="filter" data-category="Other">Other</button>
       </div>
-      <div class="products" id="products">
-        <div class="empty-state"><div class="hanger">◇</div><h3>New styles are coming soon</h3><p>Our latest collection will appear here. Please check back soon.</p></div>
+      <div class="product-grid" id="productGrid">
+        <div class="empty-state"><span class="loader"></span><p>Loading collections…</p></div>
       </div>
+      <p class="catalog-note" id="catalogNote">New collections are added by CG Trends staff.</p>
     </section>
 
-    <section class="promise" id="about">
-      <div><b>✦</b><span><strong>Men's Fashion</strong><small>Find your signature style</small></span></div>
-      <div><b>⌁</b><span><strong>Karnataka Delivery</strong><small>Delivery across Karnataka</small></span></div>
-      <div><b>☎</b><span><strong>Personal Assistance</strong><small>Call 6364565978</small></span></div>
+    <section class="promise-strip" id="about">
+      <div><span class="promise-icon">✦</span><strong>Curated Styles</strong><small>Fresh men's fashion</small></div>
+      <div><span class="promise-icon">◇</span><strong>Easy Ordering</strong><small>Order through WhatsApp</small></div>
+      <div><span class="promise-icon">↗</span><strong>Karnataka Delivery</strong><small>Shop from anywhere in Karnataka</small></div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-copy">
+        <p class="eyebrow">COME SAY HELLO</p>
+        <h2>Visit <em>CG Trends</em></h2>
+        <p>Find us in Arsikere or contact us for product enquiries and orders.</p>
+      </div>
+      <div class="contact-card">
+        <div><small>CALL / WHATSAPP</small><a href="https://wa.me/916364565978" target="_blank" rel="noopener">+91 63645 65978</a></div>
+        <div><small>STORE ADDRESS</small><p>Railway Station Road, Arsikere,<br>Hassan, Karnataka – 573103</p></div>
+        <div><small>DELIVERY</small><p>All over Karnataka</p></div>
+        <a class="gold-button" href="https://wa.me/916364565978?text=Hello%20CG%20Trends%2C%20I%20would%20like%20to%20know%20about%20your%20collections." target="_blank" rel="noopener">Chat on WhatsApp →</a>
+      </div>
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="footer-brand"><img src="assets/cg-trends-logo.png" alt="CG Trends"><p>MEN'S WEAR</p></div>
-    <div><h3>Visit our store</h3><p>Railway Station Road,<br>Arsikere, Hassan, Karnataka – 573103</p></div>
-    <div><h3>Contact</h3><p><a href="tel:6364565978">6364565978</a></p><p>Delivery across Karnataka</p></div>
-    <div class="copyright">© <span id="year"></span> CG Trends. All rights reserved.</div>
+  <footer>
+    <a class="footer-brand" href="#home">CG TRENDS <span>MEN'S WEAR</span></a>
+    <p>Dress Better. Live Trendier.</p>
+    <small>© <span id="year"></span> CG Trends. All rights reserved.</small>
   </footer>
 
   <div class="modal-backdrop" id="staffModal" aria-hidden="true">
-    <section class="modal">
-      <button class="modal-close" id="staffClose" aria-label="Close">×</button>
-      <p class="eyebrow">PRIVATE ACCESS</p><h2>Staff login</h2>
-      <p class="muted">Only authorised CG Trends staff can manage collections.</p>
-      <form id="loginForm">
-        <label>Email address<input type="email" id="staffEmail" required autocomplete="username"></label>
-        <label>Password<input type="password" id="staffPassword" required autocomplete="current-password"></label>
-        <button class="gold-button full" type="submit">Sign in securely</button>
-      </form>
-      <p class="status" id="loginStatus" aria-live="polite"></p>
-      <div id="adminPanel" class="admin-panel" hidden>
-        <hr><h3>Manage collections</h3>
-        <form id="productForm">
-          <input type="hidden" id="productId">
-          <label>Collection / dress name<input id="productName" required maxlength="90" placeholder="e.g. Premium casual shirt"></label>
-          <label>Category<select id="productCategory"><option>Shirts</option><option>T-Shirts</option><option>Casual Wear</option><option>Formal Wear</option><option>Other</option></select></label>
-          <label>Price (₹) <span class="muted">optional</span><input id="productPrice" type="number" min="0" step="1" placeholder="e.g. 899"></label>
-          <label>Description <span class="muted">optional</span><textarea id="productDescription" rows="2" maxlength="500"></textarea></label>
-          <label>Dress photo<input id="productPhoto" type="file" accept="image/*"></label>
-          <button class="gold-button full" type="submit">Save collection</button>
-          <button class="text-button full" type="button" id="cancelEdit">Clear form</button>
+    <section class="staff-modal" role="dialog" aria-modal="true" aria-labelledby="staffTitle">
+      <button class="modal-close" id="closeStaff" aria-label="Close">×</button>
+      <div id="loginPanel">
+        <p class="eyebrow">RESTRICTED AREA</p><h2 id="staffTitle">Staff <em>Login</em></h2>
+        <p class="muted">Only authorised CG Trends staff can manage collections.</p>
+        <form id="loginForm">
+          <label>Email<input type="email" id="staffEmail" required autocomplete="username"></label>
+          <label>Password<input type="password" id="staffPassword" required autocomplete="current-password"></label>
+          <button class="gold-button full" type="submit">Sign in securely</button>
+          <p class="form-message" id="loginMessage" role="status"></p>
         </form>
-        <h3>Current collections</h3><div id="adminProducts"></div>
-        <button class="outline-button full" id="logoutButton" type="button">Sign out</button>
+      </div>
+      <div id="dashboardPanel" hidden>
+        <p class="eyebrow">CG TRENDS ADMIN</p><h2>Collection <em>Manager</em></h2>
+        <p class="muted">Signed in as <span id="staffIdentity"></span></p>
+        <form id="productForm" class="product-form">
+          <label>Product name<input id="productName" required maxlength="90" placeholder="e.g. Premium casual shirt"></label>
+          <div class="form-two">
+            <label>Category<select id="productCategory"><option>Shirts</option><option>T-Shirts</option><option>Jeans</option><option>Trousers</option><option>Suits & Blazers</option><option>Ethnic Wear</option><option>Other</option></select></label>
+            <label>Price (₹)<input id="productPrice" type="number" min="0" step="1" placeholder="Optional"></label>
+          </div>
+          <label>Short description<input id="productDescription" maxlength="180" placeholder="Colour, sizes or other details"></label>
+          <label>Dress photo<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+          <button class="gold-button full" type="submit">＋ Add to collections</button>
+          <p class="form-message" id="productMessage" role="status"></p>
+        </form>
+        <div class="admin-list-heading"><strong>Current products</strong><button class="text-button" id="refreshProducts">Refresh</button></div>
+        <div id="adminProductList" class="admin-product-list"></div>
+        <button class="logout-button" id="logoutButton">Sign out</button>
       </div>
     </section>
   </div>
-
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,42 +1,53 @@
-# CG Trends Men's Wear website
+# CG Trends – Men's Wear Website
 
-Premium black-and-gold storefront for CG Trends, with WhatsApp ordering and a staff-only collection manager.
+Premium black-and-gold storefront for CG Trends, with the supplied logo, public product collections, WhatsApp ordering, and a staff-only product/photo manager.
 
 ## Included
-- Responsive customer storefront and category filters
-- Your supplied CG Trends logo in `assets/cg-trends-logo.png`
-- WhatsApp order links to +91 6364565978
-- Supabase email/password staff authentication
-- Staff-only add, edit and delete for collection photos/products
-- Database and Storage Row Level Security policies in `supabase-schema.sql`
+- Responsive home page, collection filters, contact and delivery information.
+- WhatsApp order link with product name, category and price pre-filled.
+- Staff email/password login using Supabase Auth.
+- Staff-only add/remove product and image tools.
+- Supabase Row Level Security (RLS) policies.
 
-## Important security note
-The staff manager is not secure until Supabase is configured and the SQL is applied. Do not publish Supabase service-role keys in this website. Only the public anon key belongs in `app.js`. Staff permissions are enforced by Supabase RLS, not by hiding buttons in the browser.
+## Important before publishing
+This is a deployable website project, but live collections and protected staff management require your own Supabase project configuration. Do not publish until you complete the setup below. Never place a Supabase `service_role` key in website files.
 
-## Setup
-1. Create a project at https://supabase.com/.
-2. Open the Supabase SQL Editor and run all of `supabase-schema.sql`.
-3. In Supabase Project Settings > API, copy the Project URL and `anon`/publishable key.
-4. In `app.js`, replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY`.
-5. In Supabase Authentication > Providers, enable Email. Create staff accounts from Authentication > Users. Disable public sign-ups if you do not want anyone creating an account.
-6. Copy each approved staff user's UUID from Authentication > Users. Run the final `insert into public.staff_members...` statement in the SQL Editor with that UUID. Only users listed in this table can manage collections.
-7. Test staff login, add a test product/photo, then sign out and verify the customer view.
-8. Push this folder to a GitHub repository.
+## 1. Create Supabase backend
+1. Create a project at https://supabase.com and keep its URL and anon/public key.
+2. Open **SQL Editor**, paste all of `SUPABASE_SETUP.sql`, and run it.
+3. In **Project Settings → API**, copy the Project URL and `anon` / publishable key.
+4. Open `config.js` and replace the two placeholder values:
+   - `PASTE_YOUR_SUPABASE_PROJECT_URL_HERE`
+   - `PASTE_YOUR_SUPABASE_ANON_KEY_HERE`
+5. In Supabase **Authentication → Users**, create an account for each staff member. Disable public sign-ups in Authentication settings.
+6. For each staff account, set its **app_metadata** to `{"role":"staff"}` using a trusted admin method / Supabase dashboard user management. Do not set this in user-editable `user_metadata`. Refresh the staff session after changing the role.
+7. Test that a signed-out visitor can view products but cannot add/delete products or upload/delete images.
 
-## Deploy with GitHub Pages
-1. In your GitHub repository, open Settings > Pages.
-2. Under Build and deployment, choose **Deploy from a branch**.
-3. Select your branch (usually `main`) and folder `/ (root)`, then Save.
-4. Wait for GitHub Pages to publish the site. Your site URL appears on the Pages settings screen.
+## 2. WhatsApp number
+`config.js` is prefilled with `916364565978` (India country code +91 and the supplied shop number). If the shop number changes, update `WHATSAPP_NUMBER`.
 
-If using a custom domain, configure it in GitHub Pages and update your DNS records with your domain provider.
+## 3. Preview locally
+For a quick preview, open `index.html` in a browser. For best results, run a local static server (for example VS Code Live Server). Supabase must be configured for live products and staff sign-in.
 
-## Change the shop details
-- Phone and WhatsApp country code: `SHOP_PHONE` in `app.js`.
-- Store address, delivery wording and phone display: `index.html`.
-- Logo: replace `assets/cg-trends-logo.png` with your updated logo, keeping the same filename.
+## 4. Publish with GitHub Pages
+1. Create a new GitHub repository, for example `cg-trends-website`.
+2. Extract the ZIP on your computer.
+3. Open the repository on GitHub → **Add file → Upload files**.
+4. Open the extracted project folder on your computer. Select **all files and folders inside it** (including `assets`, `index.html`, `styles.css`, `app.js`, `config.js`, and SQL/README files) and drag them into the GitHub upload area. You do not need to upload the outer project folder itself.
+5. Commit the upload to the `main` branch.
+6. Go to **Settings → Pages**. Under Build and deployment choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
+7. Wait for GitHub Pages to publish and open the URL shown there.
 
-## Notes
-- Orders are sent to WhatsApp; this starter does not collect card payments or maintain a customer order database.
-- Product prices are optional. Add only verified prices from your shop.
-- Keep image uploads under 8 MB. JPG, PNG and WebP are allowed.
+### If GitHub's browser uploader is inconvenient
+Use GitHub Desktop:
+1. Install GitHub Desktop from https://desktop.github.com/
+2. Clone your repository to your computer.
+3. Copy the extracted project files into that cloned repository folder.
+4. Commit to main and click **Push origin**.
+
+## Security notes
+- Staff role is checked by Supabase RLS policies on the server, not merely by hiding the dashboard.
+- Only staff with `app_metadata.role = staff` can add/remove products or upload/delete images.
+- Public visitors can view product photos and product details and order through WhatsApp.
+- This starter sends orders to WhatsApp; it does not store customer orders in a website order database or provide customer order tracking.
+- For production use, add a custom domain, privacy policy, backup process and test staff access before launch.
